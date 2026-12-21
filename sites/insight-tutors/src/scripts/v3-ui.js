@@ -51,7 +51,8 @@ function applyFilter(section, filter) {
   closeAll(section);
   section.querySelectorAll(".tutor-card").forEach((c) => {
     const show = filter === "all" || c.getAttribute("data-cat") === filter;
-    c.style.display = show ? "" : "none";
+    // Cards are flex via their inline style, so "" would wipe that and misalign the text.
+    c.style.display = show ? "flex" : "none";
   });
   section.querySelectorAll('[data-act="filter"]').forEach((b) => {
     setStyleTail(b, b.getAttribute("data-filter") === filter ? ON : OFF);
