@@ -56,15 +56,47 @@ function applyFilter(section, filter) {
   section.querySelectorAll('[data-act="filter"]').forEach((b) => {
     setStyleTail(b, b.getAttribute("data-filter") === filter ? ON : OFF);
   });
+  // A new filter starts from the first tutor, not wherever the old list was scrolled to.
+  const tr = section.querySelector(".tutor-track");
+  if (!tr) return;
+  padTrackEnd(tr);
+  tr.scrollTo({ left: 0, behavior: "instant" });
+}
+
+// Tutor carousel paging. Each arrow press moves one full page of tutors the visitor hasn't seen:
+// with 6 tutors and 4 per view, "next" shows tutors 5 and 6 only, never 3 to 6 again.
+const PER_PAGE_EPSILON = 0.01;
+
+function trackMetrics(tr) {
+  if (getComputedStyle(tr).display !== "flex") return null; // the /tutors desktop grid doesn't scroll
+  const cards = [...tr.querySelectorAll(".tutor-card")].filter((c) => c.style.display !== "none");
+  if (cards.length < 2) return null;
+  const step = cards[1].offsetLeft - cards[0].offsetLeft;
+  if (step <= 0) return null;
+  const gap = step - cards[0].offsetWidth;
+  const perPage = Math.max(1, Math.floor((tr.clientWidth + gap) / step + PER_PAGE_EPSILON));
+  return { count: cards.length, step, perPage };
+}
+
+// The last page has fewer cards than a full view, so pad the track's end until that page can
+// start on its first unseen card. !important because the phone CSS forces the padding to 0.
+function padTrackEnd(tr) {
+  const m = trackMetrics(tr);
+  const rest = m && m.perPage > 1 ? m.count % m.perPage : 0;
+  if (!rest) { tr.style.removeProperty("padding-right"); return; }
+  tr.style.setProperty("padding-right", `${(m.perPage - rest) * m.step}px`, "important");
 }
 
 function scrollTrack(section, dir) {
   const tr = section.querySelector(".tutor-track");
   if (!tr) return;
-  const c0 = tr.querySelector(".tutor-card");
-  let step = c0 ? c0.offsetWidth + 12 : tr.clientWidth;
-  if (!isMobile()) step = tr.clientWidth;
-  tr.scrollBy({ left: dir * step, behavior: "smooth" });
+  const m = trackMetrics(tr);
+  if (!m) { tr.scrollBy({ left: dir * tr.clientWidth, behavior: "smooth" }); return; }
+  padTrackEnd(tr);
+  const pageWidth = m.perPage * m.step;
+  const lastPage = Math.ceil(m.count / m.perPage) - 1;
+  const page = Math.min(lastPage, Math.max(0, Math.round(tr.scrollLeft / pageWidth) + dir));
+  tr.scrollTo({ left: page * pageWidth, behavior: "smooth" });
 }
 
 function scrollReviews(section, dir) {
@@ -112,6 +144,9 @@ function settleHashScroll() {
 
 export function initV3Ui() {
   settleHashScroll();
+  const padAllTracks = () => document.querySelectorAll(".tutor-track").forEach(padTrackEnd);
+  padAllTracks();
+  window.addEventListener("resize", padAllTracks, { passive: true });
   document.addEventListener("click", (e) => {
     if (e.target instanceof Element && e.target.closest(".mmenu a")) closeMobileMenu();
     const el = e.target instanceof Element ? e.target.closest("[data-act]") : null;
