@@ -1,6 +1,8 @@
 ---
-import '../styles/global.css';
-
+// Layout for the v3 reskin (design/v3). Deliberately does not import the old
+// Tailwind global.css: its `*{font-family}` rule would override the v3 type.
+// Each page imports its own generated stylesheet from src/styles/v3/.
+import '../styles/v3/ui.css';
 interface Props {
   title: string;
   description: string;
@@ -36,14 +38,19 @@ const siteName = 'Insight Tutors';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist:wght@400;500;700&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
 
     <slot name="head" />
   </head>
-  <body class="bg-[#F4F4F2] text-[#1A1615]">
+  <body>
     <slot />
     <script>
       import { inject } from '@vercel/analytics';
+      import { initV3Fx } from '../scripts/v3-fx.js';
+      import { initV3Ui } from '../scripts/v3-ui.js';
       inject();
+      initV3Ui();
+      initV3Fx();
     </script>
   </body>
 </html>

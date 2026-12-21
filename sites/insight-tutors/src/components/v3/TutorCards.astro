@@ -1,0 +1,17 @@
+---
+// v3 tutor cards (carousel items). Markup from design/v3; data from src/data/tutors.ts.
+// Desktop: clicking opens the matching TutorProfiles panel. Mobile: the bio expands inline (.tbio).
+import { v3Tutors } from '../../data/v3-tutors';
+interface Props { filter?: 'all' | 'math' | 'english' }
+const { filter = 'all' } = Astro.props;
+const tutors = v3Tutors(filter);
+---
+{tutors.map((t) => (
+<button type="button" class="tutor-card" data-act="open" data-tutor={t.name} data-cat={t.category} style="font:inherit;color:inherit;text-align:left;border:none;cursor:pointer;background:#FFFFFF;border-radius:24px;padding:10px 10px 16px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(17,40,90,0.08)">
+<img src={t.image} alt="" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block">
+<span style="display:flex;justify-content:space-between;align-items:center;padding:14px 8px 0"><span style="font-size:19px;font-weight:600">{t.name}</span>{t.showAtar && <span style="background:#E4ECF8;color:#2F5D9E;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px">{t.atarShort}</span>}</span>
+<span style="padding:4px 8px 0;font-size:14px;color:#6B6B70">{t.cardLine}</span>
+<span class="tview" style="margin-top:auto;padding:12px 8px 0;font-size:14px;font-weight:600;color:#2F6FBF;display:flex;align-items:center;gap:5px"><span style="text-decoration:underline;text-underline-offset:3px">View profile</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2F6FBF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5"></path></svg></span>
+<span class="tbio" style="display:none;padding:14px 8px 0;border-top:1px solid rgba(17,17,17,0.1);margin-top:14px"><span style="display:block;margin-top:0;font-size:14px;line-height:1.55;color:#3A3A40;white-space:pre-line">{t.bio}</span><a href="#book" style="display:inline-flex;align-items:center;margin-top:14px;background:#111111;color:#FFFFFF;text-decoration:none;font-weight:500;padding:10px 16px;border-radius:999px;white-space:nowrap;font-size:13px">Book a free lesson</a><span style="display:inline-flex;align-items:center;margin-top:14px;margin-left:8px;background:#F0F0F2;color:#111111;font-weight:500;font-size:13px;padding:10px 16px;border-radius:999px;white-space:nowrap">Close</span></span>
+</button>
+))}

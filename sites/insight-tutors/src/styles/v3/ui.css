@@ -1,0 +1,10 @@
+/* v3 behaviour states added by the port (the boards rendered these via template state). */
+html{overflow-x:hidden}
+.tutor-card .tbio{display:none!important}
+@media (max-width:820px){
+  .tutor-card.open .tbio{display:block!important}
+  .tutor-card.open .tview{display:none!important}
+}
+/* board-specific elements that exist on only one of the desktop/mobile boards */
+@media (max-width:820px){.v3-mhide{display:none!important}}
+@media (min-width:821px){.v3-dhide{display:none!important}}

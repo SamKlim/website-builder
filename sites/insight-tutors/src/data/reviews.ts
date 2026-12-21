@@ -1,4 +1,4 @@
-export type Review = {
+type Review = {
   quote: string;
   author: string;
 };

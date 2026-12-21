@@ -1,5 +1,5 @@
 /** Suburbs within ~15 minutes of Ivanhoe Library (in-person tutoring area) */
-export const TUTORING_SUBURBS = [
+const TUTORING_SUBURBS = [
   "Alphington",
   "Bellfield",
   "Brunswick",
@@ -27,7 +27,7 @@ export const TUTORING_SUBURBS = [
   "Watsonia",
 ] as const;
 
-export function formatSuburbList(suburbs: readonly string[]): string {
+function formatSuburbList(suburbs: readonly string[]): string {
   if (suburbs.length === 0) return "";
   if (suburbs.length === 1) return suburbs[0] ?? "";
   const last = suburbs[suburbs.length - 1];
@@ -35,21 +35,7 @@ export function formatSuburbList(suburbs: readonly string[]): string {
   return `${rest}, and ${last}`;
 }
 
-export type TutorLocationLabel = "maths tutor" | "english tutor";
-
-export function getWhereWeTutorCopy(tutorLabel: TutorLocationLabel): {
-  heading: string;
-  intro: string;
-  suburbsLine: string;
-} {
-  const all = formatSuburbList([...TUTORING_SUBURBS]);
-
-  return {
-    heading: "Where We Tutor",
-    intro: `We offer in-person ${tutorLabel} sessions across Melbourne's inner north and east, plus online tutoring anywhere in Victoria.`,
-    suburbsLine: `We tutor in ${all}.`,
-  };
-}
+type TutorLocationLabel = "maths tutor" | "english tutor";
 
 /** Shorter suburb list for meta descriptions (Google truncates ~155 characters) */
 const META_HIGHLIGHT_SUBURBS = [
@@ -64,7 +50,7 @@ const META_HIGHLIGHT_SUBURBS = [
   "Hawthorn",
 ] as const;
 
-export function buildSubjectMetaDescription(
+function buildSubjectMetaDescription(
   tutorLabel: TutorLocationLabel,
   subjectDetail: string,
 ): string {

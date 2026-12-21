@@ -1,0 +1,25 @@
+---
+// v3 expanded tutor profile panel (desktop). One hidden panel per tutor; v3-ui.js shows the selected one.
+import { v3Tutors } from '../../data/v3-tutors';
+interface Props { filter?: 'all' | 'math' | 'english' }
+const { filter = 'all' } = Astro.props;
+const tutors = v3Tutors(filter);
+---
+{tutors.map((t) => (
+<div class="rise tprofile" data-tutor={t.name} style="display:none;margin-top:32px;background:#FFFFFF;border-radius:28px;padding:20px;flex-wrap:wrap;gap:32px">
+<img src={t.image} alt="" style="flex:1 1 300px;min-width:0;max-width:420px;aspect-ratio:1/1;object-fit:cover;border-radius:18px;display:block">
+<div style="flex:1.4 1 380px;min-width:0;padding:12px 12px 12px 0;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+<h3 style="margin:0;font-size:40px;font-weight:600;letter-spacing:-0.03em;line-height:1.05">{t.name}</h3>
+<button type="button" data-act="close" style="font:inherit;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F0F0F2;color:#111111;border-radius:999px;padding:10px 16px;min-height:44px">Close</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+{t.showAtar && <span style="background:#E4ECF8;color:#2F5D9E;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px">{t.atarLabel}</span>}
+<span style="background:#F0F0F2;color:#4E4E54;font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px">{t.scores}</span>
+</div>
+<p style="margin:0;font-size:15px;font-weight:600">{t.expertiseDots}</p>
+<p style="margin:0;font-size:16px;color:#3A3A40;white-space:pre-line">{t.bio}</p>
+<a href="#book" style="align-self:flex-start;margin-top:8px;background:#111111;color:#FFFFFF;text-decoration:none;font-weight:500;padding:14px 24px;border-radius:999px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center">{t.bookLabel}</a>
+</div>
+</div>
+))}

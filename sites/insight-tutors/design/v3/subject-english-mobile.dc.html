@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Insight Tutors mobile V3SubjectEnglish</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Geist:wght@400;500;700&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F2EF}
+a{color:#1C1D21}a:hover{color:#3D6FB6}
+input{font:inherit}
+@keyframes rise{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes drift{0%{transform:translate(-50px,0) rotate(0deg)}33%{transform:translate(-5px,-22px) rotate(.6deg)}66%{transform:translate(35px,8px) rotate(-.4deg)}100%{transform:translate(70px,-14px) rotate(.5deg)}}
+.rise{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelrecede{from{transform:perspective(1400px) rotateX(18deg) scale(.95)}to{transform:perspective(1400px) rotateX(0deg) scale(1)}}
+@keyframes cardlift1{from{transform:translateY(0)}to{transform:translateY(-14px)}}
+@keyframes cardlift2{from{transform:translateY(0)}to{transform:translateY(-28px)}}
+@keyframes cardlift3{from{transform:translateY(0)}to{transform:translateY(-42px)}}
+@supports (animation-timeline:scroll()){.pnl,.pc1,.pc2,.pc3{animation-timing-function:linear;animation-fill-mode:both;animation-timeline:scroll(root);animation-range:0px 60vh}.pnl{transform-origin:50% 100%}.pc1{animation-name:cardlift1}.pc2{animation-name:cardlift2}.pc3{animation-name:cardlift3}}
+@media (prefers-reduced-motion:reduce){.pnl,.pc1,.pc2,.pc3{animation:none}}.d1{animation-delay:.15s}.d2{animation-delay:.3s}.d3{animation-delay:.45s}.d4{animation-delay:.6s}
+.drift{animation:drift 16s ease-in-out infinite alternate;will-change:transform}.drift:nth-of-type(2n){animation-duration:21s;animation-delay:-8s}.drift:nth-of-type(3n){animation-duration:26s;animation-delay:-14s}
+@media (prefers-reduced-motion:reduce){.rise,.drift{animation:none}}
+#top>img.drift{z-index:3}
+@keyframes tiltup{from{opacity:0;transform:perspective(1200px) rotateX(22deg) translateY(60px) scale(.96)}to{opacity:1;transform:perspective(1200px) rotateX(0deg) translateY(0) scale(1)}}
+@supports (animation-timeline:view()){.tilt{animation:tiltup linear both;animation-timeline:view();animation-range:entry 0% entry 90%}}
+@media (prefers-reduced-motion:reduce){.tilt{animation:none}}
+@keyframes wblur{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:none}}
+.wbf{animation:wblur .9s cubic-bezier(.44,0,.56,1) backwards}
+.wb{display:inline-block;animation:wblur .9s cubic-bezier(.44,0,.56,1) backwards}
+@media (prefers-reduced-motion:reduce){.wb,.wbf{animation:none}}
+.wbf a{box-shadow:0 4px 14px rgba(15,50,110,0.18)}
+.revnav,.tnav{display:none}
+.mmenu{display:none}.xx{display:none}.mscrim{display:none}
+@media (max-width:820px){
+header nav,header>a[href="#book"]{display:none!important}
+header{flex-wrap:nowrap!important;justify-content:space-between!important;width:calc(100% - 48px)!important;padding:8px 8px 8px 20px!important;box-sizing:border-box;background:rgba(255,255,255,0.3)!important;border:none!important}
+header>a[href="#top"]{order:1}
+.mburger{display:flex!important;order:2;background:transparent!important;width:48px!important;position:relative;z-index:25}
+.mburger svg{stroke:#111111!important}
+.mmenu{order:3}
+#mnav:checked~.mburger .ham{display:none}#mnav:checked~.mburger .xx{display:block}
+header:has(#mnav:checked){backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:rgba(255,255,255,0.55)!important;z-index:22}
+header{position:fixed!important;top:12px;left:24px;right:24px;margin:0!important;z-index:30;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#mnav:checked~.mscrim{display:block;position:fixed;left:0;top:0;right:0;bottom:0;z-index:15;background:rgba(255,255,255,0.3)}
+#mnav:checked~.mmenu{display:flex;position:absolute;top:calc(100% + 12px);left:0;right:0;z-index:20;flex-direction:column;align-items:center;gap:4px;padding:22px 20px 22px;border-radius:30px;background:rgba(255,255,255,0.22);backdrop-filter:blur(32px) saturate(1.7) brightness(1.08);-webkit-backdrop-filter:blur(32px) saturate(1.7) brightness(1.08);border:none;box-shadow:inset 0 1px 0 rgba(255,255,255,0.6),0 20px 50px rgba(30,60,110,0.2)}
+.mmenu a{color:#111111!important;text-decoration:none;font-family:'Inter',sans-serif;font-size:16px;font-weight:500;padding:12px}
+.mmenu a.mbook{margin-top:10px;align-self:stretch;text-align:center;background:#111111;color:#FFFFFF!important;border-radius:100px;font-size:15px;padding:14px}
+.drift{animation:none!important;transform:none!important}#top>img{width:200px!important}#top>img:nth-of-type(1){left:-120px!important;top:96px!important}#top>img:nth-of-type(2){right:-110px!important;top:430px!important}#top>img:nth-of-type(3){right:8px!important;top:64px!important;width:110px!important}#top>img:nth-of-type(4){display:none!important}
+#top>div[style*="max-width: 860px"]{padding:104px 20px 40px!important}
+#top div:has(>span>img){font-size:11px!important;gap:6px!important;white-space:nowrap!important;padding:4px 10px 4px 4px!important}#top div:has(>span>img) img{width:20px!important;height:20px!important;margin-left:-6px!important}#top div:has(>span>img) img:first-child{margin-left:0!important}
+h1 br{display:none}
+h1{text-wrap:balance;font-size:44px!important;line-height:1.04!important;letter-spacing:-0.05em!important}
+h2{font-size:36px!important;line-height:1.08!important}
+h3{font-size:26px!important}
+p{font-size:14px!important;line-height:1.5!important}
+#top p{font-size:14px!important;line-height:1.45!important}
+.wbf{margin-top:44px!important;flex-direction:column!important;align-items:stretch!important;max-width:210px;gap:8px!important;margin-left:auto!important;margin-right:auto!important}
+.wbf a{justify-content:center!important;min-height:42px!important;font-size:14px!important;padding:8px 18px!important}
+section[style*="calc(100% - 160px)"],.pnl,footer{width:calc(100% - 48px)!important}
+section{padding-top:72px!important}
+section:not(#top){box-sizing:border-box!important;width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:24px!important;padding-right:24px!important}
+#top{padding-left:0!important;padding-right:0!important}
+footer{box-sizing:border-box!important;margin-left:auto!important;margin-right:auto!important}
+header,header:has(#mnav:checked){background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:inset 0 1px 0 rgba(255,255,255,0.45),0 8px 24px rgba(20,60,120,0.12)}
+header::before{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;pointer-events:none;background:rgba(255,255,255,0.14);backdrop-filter:blur(30px) saturate(1.7);-webkit-backdrop-filter:blur(30px) saturate(1.7)}
+#mnav:checked~.mmenu{background:rgba(255,255,255,0.14)!important;backdrop-filter:blur(30px) saturate(1.7)!important;-webkit-backdrop-filter:blur(30px) saturate(1.7)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,0.45),0 20px 50px rgba(20,60,120,0.16)!important}
+.mmenu a{color:#111111!important}
+#top,#book{padding-top:24px!important}
+#book{padding:56px 24px 72px!important}
+#offer>div:nth-of-type(2){grid-template-columns:minmax(0,1fr)!important;gap:16px!important;margin-top:32px!important}.skycard{padding:28px 20px 28px!important;border-radius:24px!important;min-height:0!important}#offer .skycard:nth-child(3){padding-bottom:0!important}#offer .skycard h3{font-size:26px!important}#offer .skycard>img{display:none!important}
+.pnl{padding:10px 10px 0!important}.pnl>div{padding:24px 20px 32px!important;gap:20px!important}
+.pnl>div>div{flex:1 1 100%!important}
+div:has(>.pc1){flex-direction:column!important;flex-wrap:nowrap!important;overflow:visible!important;gap:10px!important;margin-top:6px}
+.pc1,.pc2,.pc3{flex:0 0 auto!important;width:100%!important;box-sizing:border-box!important}
+.pnl{padding:9px 9px 0!important}.pnl{animation:none!important;transform:none!important;width:calc(100% - 48px)!important;margin-left:24px!important;margin-right:24px!important;box-sizing:border-box!important}.pnl .pc1,.pnl .pc2,.pnl .pc3{animation:none!important;transform:none!important}.pnl>div{padding:22px 24px 26px!important;gap:20px!important}
+.pnl>div>div:first-child{gap:8px!important}
+.pnl>div>div:first-child>div:first-child{font-size:19px!important;line-height:1.2!important}
+
+.pnl>div>div:first-child span{font-size:12px!important;padding:5px 10px!important}
+.pc1,.pc2,.pc3{display:grid!important;grid-template-columns:72px 1fr;gap:2px 12px!important;align-items:center;padding:10px!important;border-radius:14px!important}
+.pc1 img,.pc2 img,.pc3 img{grid-row:1/3;width:72px!important;height:72px!important;aspect-ratio:1!important;border-radius:10px!important}
+.pc1 span,.pc2 span,.pc3 span{margin-top:0!important;font-size:11px!important;align-self:end!important;justify-self:start!important;width:fit-content!important}
+.pc1>div,.pc2>div,.pc3>div{padding-bottom:0!important;font-size:14px;line-height:1.3!important}
+.pc1>div>div:last-child,.pc2>div>div:last-child,.pc3>div>div:last-child{font-size:12px!important}
+footer{padding:28px 22px 24px!important}
+.tutor-track{scrollbar-width:thin!important;scrollbar-color:rgba(17,17,17,0.35) transparent;gap:12px!important;padding-bottom:14px!important}
+.tutor-track::-webkit-scrollbar{display:block!important;height:5px}
+.tutor-track::-webkit-scrollbar-thumb{background:rgba(17,17,17,0.3);border-radius:99px}
+.tutor-card{flex:0 0 84%!important;min-width:0!important;scroll-snap-align:center!important;scroll-snap-stop:always}
+.tutor-track{padding-left:8%!important;padding-right:8%!important;scroll-padding:0 8%}
+.twrap{margin-left:-16px;margin-right:-16px}
+#tutors>div:first-child{align-items:flex-start!important}
+#reviews .fade{-webkit-mask-image:none!important;mask-image:none!important;overflow-x:auto!important;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:rgba(17,17,17,0.35) transparent;padding:0 24px 14px;box-sizing:border-box}
+#reviews .fade::-webkit-scrollbar{display:block;height:5px}
+#reviews .fade::-webkit-scrollbar-thumb{background:rgba(17,17,17,0.3);border-radius:99px}
+.marquee{animation:none!important;width:max-content!important;transform:none!important}
+.marquee>figure{width:min(300px,calc(100vw - 64px))!important;min-height:0!important;scroll-snap-align:start;padding:20px!important}
+.marquee>figure:nth-child(n+10){display:none!important}
+.marquee blockquote{font-size:14px!important;line-height:1.45!important}
+.rwrap,.twrap{position:relative}
+.revnav,.tnav{display:flex!important;justify-content:space-between;position:absolute;left:4px;right:4px;pointer-events:none;z-index:5}
+.revnav{top:50%;transform:translateY(-50%)}
+.tnav{top:50%;transform:translateY(-50%)}
+.revnav button,.tnav button{pointer-events:auto;width:40px;height:40px;border-radius:50%;border:none;background:rgba(40,50,70,0.38);cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#tutors>div:first-child>div:last-child{display:none!important}
+#reviews{padding-top:72px!important;padding-bottom:72px!important}
+#how h2{font-size:36px!important;line-height:1.08!important}
+#how [role="group"] button{font-size:12px!important;padding:9px 12px!important}
+#how .story{font-size:14px!important;line-height:1.6!important;letter-spacing:-0.01em!important;margin-top:24px!important}
+
+.pnl{padding:7px 7px 0!important;border-radius:22px 22px 0 0!important}
+.pnl>div{padding:18px 20px 22px!important;gap:12px!important;border-radius:16px 16px 0 0!important}
+.pnl>div>div:first-child{gap:8px!important}
+.pnl>div>div:first-child>div:first-child{font-size:15px!important;line-height:1.25!important}
+.pnl>div>div:first-child span{font-size:10.5px!important;padding:4px 9px!important}
+div:has(>.pc1){gap:8px!important;margin-top:2px!important}
+.pc1,.pc2,.pc3{grid-template-columns:52px 1fr!important;gap:1px 10px!important;padding:8px!important;border-radius:12px!important}
+.pc1 img,.pc2 img,.pc3 img{width:52px!important;height:52px!important;border-radius:8px!important}
+.pc1 span,.pc2 span,.pc3 span{font-size:9.5px!important;padding:2px 8px!important}
+.pc1>div,.pc2>div,.pc3>div{font-size:12.5px!important}
+.pc1>div>div:last-child,.pc2>div>div:last-child,.pc3>div>div:last-child{font-size:10.5px!important}
+
+.twrap{margin-left:0!important;margin-right:0!important}
+.tutor-track{padding-left:0!important;padding-right:0!important;scroll-padding:0!important;scroll-snap-type:x mandatory!important;gap:12px!important}
+.tutor-card{flex:0 0 100%!important;max-width:100%!important;scroll-snap-align:center!important;scroll-snap-stop:always!important}
+.tnav{left:12px!important;right:12px!important}
+
+#match li{padding:20px 16px 0!important}
+#match li img{margin-right:-16px!important}
+
+[aria-label="Filter tutors by subject"]{flex-wrap:nowrap!important;width:max-content!important;max-width:100%!important;padding:3px!important;gap:2px!important}
+[aria-label="Filter tutors by subject"] button{font-size:12px!important;min-height:30px!important;padding:5px 11px!important;white-space:nowrap!important;line-height:1.2!important}
+
+#tutors>div:first-child{flex-direction:column!important;align-items:stretch!important;gap:16px!important}
+#tutors>div:first-child>div:first-child{margin-right:0!important;text-align:center!important}
+#tutors>div:first-child>div:first-child h2,#tutors>div:first-child>div:first-child p{text-align:center!important}
+[aria-label="Filter tutors by subject"]{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+[aria-label="Filter tutors by subject"] button{flex:1 1 auto!important;font-size:14px!important;min-height:36px!important;padding:6px 8px!important;letter-spacing:-0.01em}
+}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes wordin{0%{opacity:0;filter:blur(10px);transform:translateY(14px)}14%,82%{opacity:1;filter:none;transform:none}96%,100%{opacity:0;filter:blur(10px);transform:translateY(-6px)}}
+.word{display:inline-block;animation:wordin 6s cubic-bezier(.2,.8,.2,1) infinite both}
+
+.fade{-webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,0.25) 4%,rgba(0,0,0,0.65) 9%,#000 15%,#000 85%,rgba(0,0,0,0.65) 91%,rgba(0,0,0,0.25) 96%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,0.25) 4%,rgba(0,0,0,0.65) 9%,#000 15%,#000 85%,rgba(0,0,0,0.65) 91%,rgba(0,0,0,0.25) 96%,transparent 100%);overflow:hidden}
+.marquee{display:flex;gap:20px;width:max-content;animation:marquee 120s linear infinite}
+.glass{background:rgba(255,255,255,0.5);border:1px solid rgba(255,255,255,0.55)}
+.glass-blue{background:#FFFFFF;color:#111111}
+#reviews figure::before{content:"\2605\2605\2605\2605\2605";display:block;font-size:20px;line-height:1;letter-spacing:3px;color:#F2B01E;margin-bottom:-4px}
+.skycard{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,#8CB9D9 0%,#9EC6E0 100%);color:#FFFFFF}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-16px) rotate(1.5deg)}}
+.fl1{animation:float 6s ease-in-out infinite}.fl2{animation:float 7.5s ease-in-out -2s infinite}.fl3{animation:float 5.5s ease-in-out -1s infinite}@media (prefers-reduced-motion:reduce){.fl2,.fl3{animation:none}}.tutor-float>button:nth-child(3n+2){animation-delay:-2s}.tutor-float>button:nth-child(3n){animation-delay:-4s}
+@media (prefers-reduced-motion:reduce){.fl1{animation:none}}
+.tutor-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:4px 0 16px}.tutor-track::-webkit-scrollbar{display:none}
+.tutor-card{flex:0 0 calc((100% - 48px) / 4);min-width:250px;scroll-snap-align:start;box-sizing:border-box}
+
+@media (min-width:821px){#tprofile{flex-wrap:nowrap!important;align-items:flex-start}#tprofile>img{flex:0 0 36%!important;max-width:36%!important}#tprofile>div{flex:1 1 0!important;min-width:0}}
+
+
+@media (max-width:820px){.cnt{font-size:44px!important}.stn:not(.cnt){font-size:22px!important}.stc{padding:16px 16px 18px!important;gap:10px!important;border-radius:16px!important}.stc>div:last-child{font-size:14px!important}.stc>span{width:38px!important;height:38px!important}}
+
+@media (min-width:821px){.pnl div:has(>.pc1){flex-wrap:nowrap!important}.pnl .pc1,.pnl .pc2,.pnl .pc3{flex:1 1 0!important;min-width:0!important}}
+@media (min-width:821px) and (max-width:1100px){.pnl>div{flex-direction:column!important;padding:24px 24px 20px!important;gap:20px!important}.pnl>div>div:first-child,.pnl>div>div:last-child{flex:0 0 auto!important}}
+
+@media (min-width:821px) and (max-width:1150px){header{width:calc(100% - 48px)!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}}
+
+@media (min-width:821px){#match h2{font-size:44px!important}#match ol{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important;margin-top:36px!important}#match li{min-height:360px!important;padding:24px 22px 0!important;border-radius:24px!important}#match li h3{font-size:28px!important;margin-top:18px!important}#match li p{font-size:15px!important;margin:10px 0 16px!important}#match li>span:first-child{font-size:28px!important}#match li img{width:78%!important;margin-right:-22px!important}}
+@media (max-width:820px){#match h2{font-size:34px!important}#match ol{grid-template-columns:1fr!important;gap:24px!important;margin-top:32px!important;max-width:300px!important;margin-left:auto!important;margin-right:auto!important}#match li{min-height:0!important;height:auto!important;border-radius:22px!important}#match li h3{font-size:22px!important;margin-top:10px!important}#match li p{font-size:13px!important;margin:6px 0 12px!important}#match li>span:first-child{font-size:22px!important}#match li img{width:58%!important}.slead{font-size:24px!important;line-height:1.25!important}.sintro{font-size:15px!important;margin-top:20px!important}.s3{grid-template-columns:1fr!important}.s3>div{padding:16px 18px 18px!important}.s3>div>div{font-size:16px!important}}
+@media (min-width:821px) and (max-width:1100px){.slead{font-size:30px!important}.s3>div>div{font-size:16px!important}}
+
+section h2{font-family:'Inter',sans-serif!important;font-weight:500!important;line-height:1.05!important;letter-spacing:-0.045em!important;color:#111111!important}
+@media (min-width:821px){section h2,#match h2{font-size:52px!important}}
+@media (max-width:820px){section h2,#match h2,#how h2{font-size:36px!important}}
+
+@media (max-width:820px){.cnt-dot{font-size:44px!important}}
+@media (max-width:820px){#how .slead{font-size:22px!important}}#how .slead{font-weight:400!important;font-size:28px!important;letter-spacing:-0.025em!important;line-height:1.3!important}#how .s3{gap:32px!important}#how .s3>div{background:transparent!important;border-radius:0!important;padding:16px 0 0!important;border-top:1px solid rgba(17,17,17,0.28)}#how .s3>div>span{color:#2A2D35!important;font-weight:500!important}#how .s3>div>div::first-letter{text-transform:uppercase}#how .s3>div>div{font-size:17px!important;letter-spacing:-0.01em!important;line-height:1.45!important;color:#1C1D21!important}#how .sintro{font-size:16px!important;color:#2A2D35!important}
+.cnt-dot{font-family:'Plus Jakarta Sans',sans-serif;font-weight:500;letter-spacing:-0.04em;color:#2F6FBF}.stc .stn,.stc .cnt-dot,.stc>div{font-weight:400!important}
+.stc{background:transparent!important;border-radius:0!important;padding:18px 0 0!important;border-top:1px solid rgba(17,17,17,0.28);gap:12px!important}.stc>span{display:none!important}.stc>div:first-of-type,.stc .cnt-dot{color:#111111!important}.stc>div:last-child{color:#4E4E54!important;font-size:15px!important}
+
+
+.pnl{z-index:4!important}
+@keyframes navin{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+header>a[href="#top"],header nav a,header>a[href="#book"]{animation:navin .8s cubic-bezier(.2,.8,.2,1) backwards}
+header>a[href="#top"]{animation-delay:.1s}
+header nav a:nth-child(1){animation-delay:.3s}
+header nav a:nth-child(2){animation-delay:.45s}
+header nav a:nth-child(3){animation-delay:.6s}
+header>a[href="#book"]{animation-delay:.8s}
+@media (prefers-reduced-motion:reduce){header>a[href="#top"],header nav a,header>a[href="#book"]{animation:none}}
+@media (min-width:821px) and (max-width:1100px){#offer .skycard{min-height:400px!important}}
+@keyframes barin{from{opacity:0;transform:translateY(-26px) scale(.85)}to{opacity:1;transform:none}}
+.bars>div:nth-child(1){--c:0}.bars>div:nth-child(2){--c:1}.bars>div:nth-child(3){--c:2}.bars>div:nth-child(4){--c:3}.bars>div:nth-child(5){--c:4}
+.bars span:nth-child(1){--r:0}.bars span:nth-child(2){--r:1}.bars span:nth-child(3){--r:2}.bars span:nth-child(4){--r:3}.bars span:nth-child(5){--r:4}
+.bars.arm span{opacity:0}
+.bars.go span{animation:barin .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--c)*.6s + var(--r)*.12s)}
+@media (prefers-reduced-motion:reduce){.bars span{animation:none!important;opacity:1!important}}
+
+html,body{overflow-x:hidden!important;max-width:100%}
+@media (max-width:820px){.tv3{grid-template-columns:1fr!important}}
+
+.pmq-row{animation:pmq 60s linear infinite}
+.pmq:hover .pmq-row{animation-play-state:paused}
+@keyframes pmq{to{transform:translateX(-50%)}}
+@media (max-width:820px){.pmq{flex:1 1 100%!important}.pmq .mcard{flex:0 0 190px!important}}
+@media (prefers-reduced-motion:reduce){.pmq-row{animation:none}.pmq{overflow-x:auto}}
+@media (max-width:820px){.stg{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (min-width:821px){.stg .stn,.stg .cnt-dot{font-size:44px!important}.stg .stn[style*="30px"]{font-size:22px!important}.stg>.stc{gap:10px!important;padding-top:16px!important}.stg>.stc>div:last-child{font-size:14px!important}}
+@media (min-width:821px) and (max-width:1100px){.stg{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .85s cubic-bezier(.2,.8,.2,1),transform .85s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.tilt{animation:none!important;transform-origin:50% 100%;transform:perspective(1200px) rotateX(26deg) rotate(-4deg) translateY(70px) scale(.94);transition-duration:1.15s}
+.rv.tilt.in{transform:perspective(1200px) rotateX(0) rotate(0) translateY(0) scale(1)}
+.stc,#match li,.tutor-card,#offer .skycard{transition:transform .35s ease,box-shadow .35s ease}
+.stc:hover,#match li:hover,.tutor-card:hover{transform:translateY(-6px)}
+#match li:hover{box-shadow:0 18px 40px rgba(30,60,110,0.14)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1!important;transform:none!important;transition:none!important}.stc:hover,#match li:hover,.tutor-card:hover{transform:none}}
+
+
+header nav a{position:relative;transition:opacity .25s ease}
+header nav a::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+header nav a:hover::after,header nav a:focus-visible::after{transform:scaleX(1)}
+header nav a:active{opacity:.6}
+header>a[href="#top"]{transition:opacity .25s ease}
+header>a[href="#top"]:hover{opacity:.8}
+header>a[href="#book"]{transition:background-color .25s ease,color .25s ease,transform .2s ease,box-shadow .25s ease}
+header>a[href="#book"]:hover{background:#111111!important;color:#FFFFFF!important;box-shadow:0 6px 18px rgba(15,50,110,0.22)}
+header>a[href="#book"]:active{transform:scale(.97)}
+header a:focus-visible{outline:2px solid #FFFFFF;outline-offset:3px;border-radius:6px}
+.mmenu a{transition:background-color .2s ease}
+.mmenu a:hover{background:rgba(17,17,17,0.06);border-radius:10px}
+.mmenu a.mbook:hover{background:#333333}
+@media (prefers-reduced-motion:reduce){header nav a::after,header>a[href="#book"]{transition:none}}
+
+@media (max-width:820px){
+.wbf{margin-top:44px!important;flex-direction:column!important;align-items:center!important;max-width:none;gap:8px!important;margin-left:auto!important;margin-right:auto!important}
+.wbf a{width:auto!important;flex:0 0 auto!important;justify-content:center!important;min-height:36px!important;font-size:13px!important;padding:8px 18px!important;line-height:1.2!important}
+}
+
+.pnl{-webkit-mask-image:none!important;mask-image:none!important}
+
+@media (max-width:820px){#how .slead{font-size:21px!important;line-height:1.3!important;letter-spacing:-0.02em!important}#how .sintro{font-size:15px!important}#how .s3>div>div{font-size:15px!important}}
+
+@media (max-width:820px){
+#offer .skycard{min-height:0!important;height:auto!important}
+#offer .skycard>.glass{margin-top:16px!important;padding:14px 14px 0!important}
+#offer .skycard>.glass>div:first-child{font-size:16px!important}
+#offer .skycard>.glass>p{font-size:13px!important;margin-bottom:10px!important}
+#offer .skycard>.glass>div:last-child{padding:14px 14px 22px!important;gap:12px!important}
+#offer .skycard>.glass>div:last-child img{width:56px!important;height:56px!important}
+#offer .skycard>.glass>div:last-child>div{font-size:14px!important;line-height:1.3!important}
+#offer .skycard>.glass>div:last-child>div>div:first-child{font-size:16px!important}
+#offer .skycard>.glass>div:last-child>div>div{font-size:13px!important}
+}
+
+.tbio{display:none!important}
+@media (max-width:820px){.tbio{display:block!important}#tprofile{display:none!important}.tutor-track .tutor-card{height:auto!important}}
+
+@media (max-width:820px){#tprofile a[href="#book"]{white-space:nowrap!important;font-size:13px!important;padding:10px 16px!important;min-height:0!important;width:auto!important;align-self:flex-start!important}}
+
+@media (max-width:820px){
+#teach .skycard>div:has(>.tilt){margin:28px -10px 0!important;max-width:none!important}
+#teach .tilt{padding:5px 5px 0!important;border-radius:12px 12px 0 0!important}
+#teach .tilt>div:first-child{height:15px!important;padding:0 7px!important;gap:3px!important;border-radius:7px 7px 0 0!important}
+#teach .tilt>div:first-child>span{width:5px!important;height:5px!important}
+#teach .tilt img{border-radius:0!important}
+}
+
+@media (max-width:820px){.tnav{top:175px!important;transform:none!important}}
+
+@media (max-width:820px){
+section h2,#match h2,#how h2,#tutors h2,#book h2,#reviews h2{font-size:30px!important;line-height:1.08!important}
+#match ol{max-width:none!important}
+}
+
+@media (max-width:820px){
+.tutor-track .tutor-card{flex:0 0 100%!important;max-width:100%!important;width:100%!important}
+.tutor-track{padding-left:0!important;padding-right:0!important;scroll-padding:0!important}
+.tutor-card>img{aspect-ratio:4/3.3!important}
+.tnav{top:136px!important}
+}
+
+@media (max-width:820px){
+div[style*="grid-template-columns:repeat(2,minmax(0,1fr))"]{grid-template-columns:1fr!important;gap:16px!important}
+#pricing .skycard,#subjects .skycard,#cover .skycard,#where .skycard{padding:24px!important;border-radius:24px!important}
+#pricing .skycard h3,#subjects .skycard h3,#cover .skycard h3,#where .skycard h3{font-size:24px!important}
+#pricing .skycard>.glass>p:first-child{font-size:34px!important}
+#pricing .skycard>.glass{padding:20px!important}
+#pricing,#subjects,#cover{padding-top:72px!important}
+#faq .s3{grid-template-columns:1fr!important;gap:20px!important}
+#top>div[style*="padding:150px 0 110px"]{padding:110px 0 64px!important}
+}
+
+@media (max-width:820px){
+#pricing div[style*="grid-template-columns"],#subjects div[style*="grid-template-columns"],#cover div[style*="grid-template-columns"]{display:flex!important;flex-direction:column!important;gap:16px!important}
+#pricing .skycard,#subjects .skycard,#cover .skycard{width:100%!important;max-width:100%!important}
+}
+
+@media (max-width:820px){
+.skycard .glass[style*="white-space:nowrap"],#pricing .glass,#subjects .glass,#cover .glass,#where .glass{white-space:normal!important;font-size:13px!important;padding:7px 12px!important;line-height:1.3!important;max-width:100%!important}
+}
+
+@media (max-width:820px){.skycard span.glass,#pricing .skycard span.glass,#subjects .skycard span.glass,#cover .skycard span.glass,#where .skycard span.glass{white-space:normal!important;font-size:12px!important;padding:6px 10px!important;line-height:1.3!important;border-radius:999px!important}}
+
+/* sub-pages: no entrance fades, only the home page animates in */
+.rise,.wb{animation:none!important;opacity:1!important}
+.rv{opacity:1!important;transform:none!important;transition:none!important}
+</style>
+</helmet>
+<div style="overflow-x:hidden;max-width:100%;font-family:'Plus Jakarta Sans',sans-serif;color:#1C1D21;font-size:17px;line-height:1.6;background:linear-gradient(180deg,#3A8ADB 0px,#4D95DE 200px,#7AAEE6 320px,#A6CAEF 420px,#CFE1F5 500px,#E9EFF8 580px,#F4F5F4 660px) #F4F5F4 no-repeat">
+
+<!-- SKY HERO -->
+<section id="top" style="position:relative;overflow:hidden;background:transparent;padding:64px 0 0">
+<img class="drift" src="/_blob/3924ce9000d60724d7901bfbee0af787" alt="" aria-hidden="true" style="position:absolute;right:-250px;top:120px;width:560px;pointer-events:none;opacity:0.9">
+<img class="drift" src="/_blob/9ced66f63a678d4ee5833101a1fd4ce8" alt="" aria-hidden="true" style="position:absolute;left:-60px;top:260px;width:300px;opacity:0.85;pointer-events:none;transform:scaleX(-1)">
+<header style="position:relative;max-width:1096px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:8px 8px 8px 24px;border-radius:100px;background:rgba(255,255,255,0.20);border:none;backdrop-filter:blur(12px);color:#FFFFFF">
+<input type="checkbox" id="mnav" style="display:none">
+<label for="mnav" class="mburger" aria-label="Menu" style="display:none;width:48px;height:40px;border-radius:100px;background:rgba(255,255,255,0.28);align-items:center;justify-content:center;cursor:pointer"><svg class="ham" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2" stroke-linecap="round"><path d="M4 9h16M4 15h16"></path></svg><svg class="xx" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></label>
+<label for="mnav" class="mscrim"></label>
+<div class="mmenu"><a href="V3SubjectsM.dc.html">Subjects</a><a href="V3TutorsM.dc.html">Tutors</a><a href="Mobile.dc.html#teach">How we teach</a><a href="V3PricingM.dc.html">Pricing</a><a href="Mobile.dc.html#reviews">Reviews</a><a href="Mobile.dc.html#book" class="mbook">Book a free class</a></div>
+<a href="Mobile.dc.html" style="display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Inter',sans-serif;font-weight:500;font-size:17px;letter-spacing:-0.4px;color:inherit">
+<svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23 L4 17 L4 5 L14 11 Z" fill="#FFFFFF"></path><path d="M14 23 L24 17 L24 5 L14 11 Z" fill="#FFFFFF" fill-opacity="0.55"></path></svg>
+Insight Tutors</a>
+<nav aria-label="Main" style="display:flex;gap:18px;flex-wrap:wrap;font-family:'Inter',sans-serif;font-size:15px">
+<a href="V3SubjectsM.dc.html" style="text-decoration:none;color:inherit">Subjects</a>
+<a href="V3TutorsM.dc.html" style="text-decoration:none;color:inherit">Tutors</a>
+<a href="Mobile.dc.html#teach" style="text-decoration:none;color:inherit">How we teach</a>
+<a href="V3PricingM.dc.html" style="text-decoration:none;color:inherit">Pricing</a>
+<a href="Mobile.dc.html#reviews" style="text-decoration:none;color:inherit">Reviews</a>
+</nav>
+<a href="#book" style="background:#FFFFFF;color:#1C1D21;text-decoration:none;font-family:'Inter',sans-serif;font-weight:500;font-size:17px;padding:0 32px;border-radius:100px;min-height:44px;box-sizing:border-box;display:inline-flex;align-items:center">Book class</a>
+</header>
+<div style="position:relative;max-width:860px;margin:0 auto;padding:150px 0 110px;text-align:center">
+<div style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.18);color:#FFFFFF;border-radius:100px;padding:8px 16px;font-size:14px"><span>VCE + Years 7–10</span></div>
+<h1 style="color:#FFFFFF;margin:12px auto 0;max-width:760px;font-family:'Inter',sans-serif;font-weight:500;font-size:76px;line-height:1.02;letter-spacing:-3px"><span class="wb" style="animation-delay:0.15s">VCE</span> <span class="wb" style="animation-delay:0.27s">English</span> <span class="wb" style="animation-delay:0.39s">tutoring</span> <span class="wb" style="animation-delay:0.51s">in</span> <span class="wb" style="animation-delay:0.63s">Melbourne</span></h1>
+<p style="margin:22px auto 0;max-width:620px;font-size:17px;line-height:1.55;color:rgba(255,255,255,0.92)"><span class="wb" style="animation-delay:0.70s">One-on-one</span> <span class="wb" style="animation-delay:0.74s">support</span> <span class="wb" style="animation-delay:0.78s">from</span> <span class="wb" style="animation-delay:0.82s">tutors</span> <span class="wb" style="animation-delay:0.86s">who</span> <span class="wb" style="animation-delay:0.90s">are</span> <span class="wb" style="animation-delay:0.94s">in</span> <span class="wb" style="animation-delay:0.98s">the</span> <span class="wb" style="animation-delay:1.02s">top</span> <span class="wb" style="animation-delay:1.06s">2%</span> <span class="wb" style="animation-delay:1.10s">of</span> <span class="wb" style="animation-delay:1.14s">the</span> <span class="wb" style="animation-delay:1.18s">state,</span> <span class="wb" style="animation-delay:1.22s">covering</span> <span class="wb" style="animation-delay:1.26s">every</span> <span class="wb" style="animation-delay:1.30s">VCE</span> <span class="wb" style="animation-delay:1.34s">English</span> <span class="wb" style="animation-delay:1.38s">subject</span> <span class="wb" style="animation-delay:1.42s">and</span> <span class="wb" style="animation-delay:1.46s">Years</span> <span class="wb" style="animation-delay:1.50s">7–10.</span></p>
+<div class="wbf" style="animation-delay:0.9s;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:40px">
+<a href="#book" style="background:#FFFFFF;color:#1C1D21;text-decoration:none;font-weight:500;font-size:16px;padding:12px 28px;border-radius:100px;min-height:52px;box-sizing:border-box;display:inline-flex;align-items:center">Book a free class</a>
+</div>
+</div>
+</section>
+<section id="cover" style="box-sizing:border-box;max-width:1280px;width:calc(100% - 160px);margin:0 auto;padding:120px 0 0;padding-top:0">
+<div style="text-align:center;max-width:820px;margin:0 auto"><h2 style="margin:16px 0 0;font-size:60px;line-height:1;letter-spacing:-0.05em;font-weight:500">What we cover</h2></div>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px">
+<div class="skycard rise " style="border-radius:32px;padding:40px;min-height:0;height:auto;box-sizing:border-box"><span style="font-size:15px;font-weight:600;color:#0B1D48;letter-spacing:0.04em;opacity:0.8">01</span><h3 style="margin:10px 0 0;font-size:30px;letter-spacing:-0.04em;font-weight:600;line-height:1.1">Years 7–10 English</h3><p style="margin:14px 0 0;font-size:16px;line-height:1.55;color:#0B1D48">Building strong reading comprehension and writing skills early makes senior English significantly more manageable. We work on the foundations that matter.</p><div style="display:flex;flex-wrap:wrap;gap:10px 8px;margin-top:22px"><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Reading comprehension</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Paragraph & essay structure</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Creative writing</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Text analysis basics</span></div></div><div class="skycard rise d2" style="border-radius:32px;padding:40px;min-height:0;height:auto;box-sizing:border-box"><span style="font-size:15px;font-weight:600;color:#0B1D48;letter-spacing:0.04em;opacity:0.8">02</span><h3 style="margin:10px 0 0;font-size:30px;letter-spacing:-0.04em;font-weight:600;line-height:1.1">VCE English</h3><p style="margin:14px 0 0;font-size:16px;line-height:1.55;color:#0B1D48">We cover text response, comparative essays, and language analysis. Our tutors help students find their voice and meet the exact criteria assessors look for.</p><div style="display:flex;flex-wrap:wrap;gap:10px 8px;margin-top:22px"><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Text response</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Comparative essays</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Language analysis</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Creative & oral tasks</span></div></div><div class="skycard rise " style="border-radius:32px;padding:40px;min-height:0;height:auto;box-sizing:border-box"><span style="font-size:15px;font-weight:600;color:#0B1D48;letter-spacing:0.04em;opacity:0.8">03</span><h3 style="margin:10px 0 0;font-size:30px;letter-spacing:-0.04em;font-weight:600;line-height:1.1">VCE English Literature</h3><p style="margin:14px 0 0;font-size:16px;line-height:1.55;color:#0B1D48">Literature demands close reading and sophisticated argument. We help students unpack complex texts, sharpen their analysis, and write essays that stand out.</p><div style="display:flex;flex-wrap:wrap;gap:10px 8px;margin-top:22px"><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Close reading</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Literary perspectives</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Passage analysis</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Comparative literary essays</span></div></div><div class="skycard rise d2" style="border-radius:32px;padding:40px;min-height:0;height:auto;box-sizing:border-box"><span style="font-size:15px;font-weight:600;color:#0B1D48;letter-spacing:0.04em;opacity:0.8">04</span><h3 style="margin:10px 0 0;font-size:30px;letter-spacing:-0.04em;font-weight:600;line-height:1.1">VCE English Language</h3><p style="margin:14px 0 0;font-size:16px;line-height:1.55;color:#0B1D48">English Language is analytical and precise. Our tutors break down metalanguage, discourse, and short answer structure so students know exactly what examiners expect.</p><div style="display:flex;flex-wrap:wrap;gap:10px 8px;margin-top:22px"><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Metalanguage & subsystems</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Short answer technique</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Analytical commentary</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Essay structure</span></div></div>
+</div></section>
+<section id="where" style="box-sizing:border-box;max-width:1280px;width:calc(100% - 160px);margin:0 auto;padding:120px 0 0">
+<div class="skycard rise d2" style="border-radius:32px;padding:44px;box-sizing:border-box"><h3 style="margin:0;font-size:32px;letter-spacing:-0.04em;font-weight:600;line-height:1.1">Where we tutor</h3><p style="margin:14px 0 0;font-size:17px;line-height:1.5;color:#0B1D48;max-width:620px">In-person English tutoring across Melbourne's inner north and east, plus online tutoring anywhere in Victoria.</p><div style="display:flex;flex-wrap:wrap;gap:12px 8px;margin-top:24px"><span class="glass-blue fl2" style="position:relative;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:500;white-space:nowrap">Online</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Alphington</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Bellfield</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Brunswick</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Bundoora</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Carlton</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Clifton Hill</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Collingwood</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Eaglemont</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Fairfield</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Fitzroy</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Hawthorn</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Heidelberg</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Heidelberg Heights</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Heidelberg West</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Ivanhoe</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Kingsbury</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Macleod</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Northcote</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Preston</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Reservoir</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Richmond</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Rosanna</span><span class="glass fl2" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Thornbury</span><span class="glass fl3" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Viewbank</span><span class="glass fl1" style="position:relative;border-radius:999px;padding:8px 14px;color:#0B1D48;font-size:14px;font-weight:500;white-space:nowrap">Watsonia</span></div></div>
+</section>
+<section id="tutors" style="box-sizing:border-box;max-width:1280px;width:calc(100% - 160px);margin:0 auto;padding:120px 0">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap">
+<div style="margin-right:auto"><h2 style="margin:0;font-weight:600;font-size:48px;letter-spacing:-0.03em;line-height:1.08">Your English tutors</h2><p style="margin:10px 0 0;color:#4E4E54">Tap a tutor to read their full profile.</p></div>
+<div style="display:flex;gap:8px"><button type="button" aria-label="Previous tutors" onClick="{{ prev }}" style="width:52px;height:52px;border-radius:50%;border:none;background:rgba(255,255,255,0.7);cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#111111" stroke-width="2" aria-hidden="true"><path d="M15 9H4M8 4L3 9l5 5"></path></svg></button><button type="button" aria-label="Next tutors" onClick="{{ next }}" style="width:52px;height:52px;border-radius:50%;border:none;background:rgba(255,255,255,0.7);cursor:pointer;display:flex;align-items:center;justify-content:center"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#111111" stroke-width="2" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5"></path></svg></button></div>
+</div>
+
+<div class="twrap"><div class="tnav"><button type="button" aria-label="Previous tutors" onClick="{{ prev }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 3L5 9l6 6"></path></svg></button><button type="button" aria-label="Next tutors" onClick="{{ next }}"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3l6 6-6 6"></path></svg></button></div><div class="tutor-track" style="margin-top:32px">
+<sc-for list="{{ tutors }}" as="t" hint-placeholder-count="8">
+<button type="button" class="tutor-card" onClick="{{ t.open }}" style="font:inherit;color:inherit;text-align:left;border:none;cursor:pointer;background:#FFFFFF;border-radius:24px;padding:10px 10px 16px;display:flex;flex-direction:column;box-shadow:0 1px 3px rgba(17,40,90,0.08)">
+<img src="{{ t.img }}" alt="" style="width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:16px;display:block">
+<span style="display:flex;justify-content:space-between;align-items:center;padding:14px 8px 0"><span style="font-size:19px;font-weight:600">{{t.name}}</span><sc-if value="{{ t.showAtar }}"><span style="background:#E4ECF8;color:#2F5D9E;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px">{{t.atarShort}}</span></sc-if></span>
+<span style="padding:4px 8px 0;font-size:14px;color:#6B6B70">{{t.cardLine}}</span>
+<sc-if value="{{ t.notOpen }}"><span style="margin-top:auto;padding:12px 8px 0;font-size:14px;font-weight:600;color:#2F6FBF;display:flex;align-items:center;gap:5px"><span style="text-decoration:underline;text-underline-offset:3px">{{t.viewLabel}}</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#2F6FBF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5"></path></svg></span></sc-if>
+
+<sc-if value="{{ t.isOpen }}"><span class="tbio" style="display:block;padding:14px 8px 0;border-top:1px solid rgba(17,17,17,0.1);margin-top:14px"><span style="display:block;margin-top:0;font-size:14px;line-height:1.55;color:#3A3A40;white-space:pre-line">{{t.bio}}</span><a href="#book" style="display:inline-flex;align-items:center;margin-top:14px;background:#111111;color:#FFFFFF;text-decoration:none;font-weight:500;font-size:14px;padding:10px 16px;border-radius:999px;white-space:nowrap;font-size:13px">Book a free lesson</a><span style="display:inline-flex;align-items:center;margin-top:14px;margin-left:8px;background:#F0F0F2;color:#111111;font-weight:500;font-size:13px;padding:10px 16px;border-radius:999px;white-space:nowrap">Close</span></span></sc-if>
+</button>
+</sc-for>
+</div></div><sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
+<div id="tprofile" class="rise" style="margin-top:32px;background:#FFFFFF;border-radius:28px;padding:20px;display:flex;flex-wrap:wrap;gap:32px">
+<img src="{{ sel.img }}" alt="" style="flex:1 1 300px;min-width:0;max-width:420px;aspect-ratio:1/1;object-fit:cover;border-radius:18px;display:block">
+<div style="flex:1.4 1 380px;min-width:0;padding:12px 12px 12px 0;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px">
+<h3 style="margin:0;font-size:40px;font-weight:600;letter-spacing:-0.03em;line-height:1.05">{{sel.name}}</h3>
+<button type="button" onClick="{{ close }}" style="font:inherit;font-size:14px;font-weight:500;border:none;cursor:pointer;background:#F0F0F2;color:#111111;border-radius:999px;padding:10px 16px;min-height:44px">Close</button>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<sc-if value="{{ sel.showAtar }}"><span style="background:#E4ECF8;color:#2F5D9E;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px">{{sel.atar}}</span></sc-if>
+<span style="background:#F0F0F2;color:#4E4E54;font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px">{{sel.scores}}</span>
+</div>
+<p style="margin:0;font-size:15px;font-weight:600">{{sel.expertise}}</p>
+<p style="margin:0;font-size:16px;color:#3A3A40;white-space:pre-line">{{sel.bio}}</p>
+<a href="#book" style="align-self:flex-start;margin-top:8px;background:#111111;color:#FFFFFF;text-decoration:none;font-weight:500;padding:14px 24px;border-radius:999px;min-height:48px;box-sizing:border-box;display:inline-flex;align-items:center">{{sel.book}}</a>
+</div>
+</div>
+</sc-if>
+</section><section id="book" style="position:relative;overflow:hidden;background:linear-gradient(180deg,#F4F5F4 0%,#E4EEF9 20%,#C4DAF1 40%,#9CC1E7 60%,#74ACE5 80%,#5499E3 100%);padding:80px 80px 110px">
+<img class="drift" src="/_blob/5ae98fdcfbd2674230c8610bf0a0ba8e" alt="" aria-hidden="true" style="position: absolute; left: -206px; bottom: 277px; width: 620px; pointer-events: none; object-fit: cover; object-position: 50% 100%">
+<img class="drift" src="/_blob/3924ce9000d60724d7901bfbee0af787" alt="" aria-hidden="true" style="position:absolute;right:-240px;top:60px;width:600px;pointer-events:none;animation-delay:-10s">
+<div style="position: relative; max-width: 560px; margin: 0 auto; border-radius: 32px; padding: 40px; background-color: #FFFFFF3D">
+<h2 style="margin:0;text-align:center;font-size:44px;letter-spacing:-0.045em;font-weight:500;line-height:1.05">Book a free lesson</h2>
+
+<form style="margin-top:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px">
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Your name<input type="text" style="padding:13px 14px;border:1px solid #DCDCE0;border-radius:14px;background:#FFFFFF"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Student's name<input type="text" style="padding:13px 14px;border:1px solid #DCDCE0;border-radius:14px;background:#FFFFFF"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Mobile<input type="tel" style="padding:13px 14px;border:1px solid #DCDCE0;border-radius:14px;background:#FFFFFF"></label>
+<label style="display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500">Email (optional)<input type="email" style="padding:13px 14px;border:1px solid #DCDCE0;border-radius:14px;background:#FFFFFF"></label>
+<button type="button" style="grid-column:1/-1;font:inherit;font-weight:500;border:none;background:#111111;color:#FFFFFF;border-radius:999px;padding:15px;min-height:50px">Request my free lesson</button>
+</form>
+</div>
+<footer style="position:relative;max-width:1280px;margin:120px auto 0;background:rgba(255,255,255,0.24);border:1px solid rgba(255,255,255,0.35);border-radius:36px;padding:32px 44px 28px;box-sizing:border-box;color:#FFFFFF">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:40px">
+<div style="flex:1 1 300px;min-width:0;max-width:380px">
+<a href="#top" style="display:flex;align-items:center;gap:10px;color:#FFFFFF;text-decoration:none;font-size:22px;font-weight:500;letter-spacing:-0.02em"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 23 L4 17 L4 5 L14 11 Z" fill="#FFFFFF"></path><path d="M14 23 L24 17 L24 5 L14 11 Z" fill="#FFFFFF" fill-opacity="0.55"></path></svg><span>Insight Tutors</span></a>
+
+<div style="display:flex;gap:12px;margin-top:26px">
+<a href="mailto:insighttutorstutoring@gmail.com" aria-label="Email us" style="width:48px;height:48px;border-radius:50%;background:#1A1615;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="M3 7l9 6 9-6"></path></svg></a>
+<a href="tel:+61426719991" aria-label="Call us" style="width:48px;height:48px;border-radius:50%;background:#1A1615;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></a>
+<a href="https://maps.google.com/?cid=13082586556427434583" aria-label="Find us on Google Maps" style="width:48px;height:48px;border-radius:50%;background:#1A1615;display:flex;align-items:center;justify-content:center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"></path><circle cx="12" cy="9.5" r="2.5"></circle></svg></a>
+</div>
+</div>
+<nav aria-label="Footer" style="display:flex;flex-wrap:wrap;gap:24px 64px">
+<div style="display:flex;flex-direction:column;gap:10px"><a href="#top" style="color:#111111;text-decoration:none;font-size:17px">Home</a><a href="#how" style="color:#111111;text-decoration:none;font-size:17px">Our philosophy</a><a href="#offer" style="color:#111111;text-decoration:none;font-size:17px">What we offer</a><a href="#results" style="color:#111111;text-decoration:none;font-size:17px">Our results</a></div>
+<div style="display:flex;flex-direction:column;gap:10px"><a href="#tutors" style="color:#111111;text-decoration:none;font-size:17px">Meet your tutors</a><a href="#match" style="color:#111111;text-decoration:none;font-size:17px">Three steps</a><a href="#teach" style="color:#111111;text-decoration:none;font-size:17px">How we teach</a><a href="#reviews" style="color:#111111;text-decoration:none;font-size:17px">Reviews</a><a href="#book" style="color:#111111;text-decoration:none;font-size:17px">Book a free lesson</a></div>
+<div style="display:flex;flex-direction:column;gap:10px;font-size:17px;color:#1D2633"><a href="mailto:insighttutorstutoring@gmail.com" style="color:#1D2633;text-decoration:none;font-size:17px">insighttutorstutoring@gmail.com</a><a href="tel:+61426719991" style="color:#1D2633;text-decoration:none;font-size:17px">0426 719 991</a></div>
+</nav>
+</div>
+</footer>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":14000}}'>
+class Component extends DCLogic {
+renderVals() {
+if (!window.__ctrInit) { window.__ctrInit = 1; (function () { var tries = 0; function run() { var els = [].slice.call(document.querySelectorAll('.cnt[data-to]')); if (!els.length) { if (++tries < 60) { setTimeout(run, 250); } return; } var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce || !('IntersectionObserver' in window)) { return; } function play(el) { if (el._run) { return; } el._run = 1; var to = parseInt(el.getAttribute('data-to'), 10); var small = to <= 12; var dur = small ? 320 * to : 1800; var t0 = null; el.textContent = '0'; function step(ts) { if (t0 === null) { t0 = ts; } var p = Math.min(1, (ts - t0) / dur); var e = small ? p : 1 - Math.pow(1 - p, 3); el.textContent = String(small ? Math.floor(to * p + 0.001) : Math.round(to * e)); if (p < 1) { requestAnimationFrame(step); } else { el._run = 0; } } requestAnimationFrame(step); } var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { play(en.target); } }); }, { threshold: 0.4 }); els.forEach(function (el) { io.observe(el); }); } setTimeout(run, 0); })(); }
+(function () { var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce || !('IntersectionObserver' in window)) { return; } var SEL = '#how h2,#how [role=group],#how .slead,#how .sintro,#how .s3>div,#tutors h2,#tutors h2+*,#tutors [role=group],.stg h2,section>h2,.stc,#match h2,#problem>div:first-child>*,#teach>div:first-child>*,#teach .skycard h3,#teach .skycard h3+div>div,#teach .tilt,#reviews h2,#reviews a[href*="share.google"],#book h2,#book form>*,footer'; if (!window.__rvIO) { window.__rvIO = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); window.__rvIO.unobserve(en.target); } }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }); } function scan() { var els = document.querySelectorAll(SEL); var grp = {}; for (var i = 0; i < els.length; i++) { var el = els[i]; if (el.closest('#top') || el.hasAttribute('data-rv')) { continue; } el.setAttribute('data-rv', '1'); var p = el.parentNode; var key = p && p.__rvk; if (!key) { key = 'k' + Math.random(); if (p) { p.__rvk = key; } } grp[key] = (grp[key] || 0) + 1; el.style.transitionDelay = (Math.min(grp[key] - 1, 6) * 90) + 'ms'; el.classList.add('rv'); window.__rvIO.observe(el); } } setTimeout(scan, 0); setTimeout(scan, 400); })();
+if (!window.__barsInit) { window.__barsInit = 1; (function () { var tries = 0; function run() { var el = document.querySelector('.bars'); if (!el) { if (++tries < 60) { setTimeout(run, 250); } return; } var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; if (reduce) { return; } var shown = false; function play() { shown = true; el.classList.remove('go'); el.classList.add('arm'); void el.offsetWidth; el.classList.add('go'); } function reset() { shown = false; el.classList.remove('go'); el.classList.add('arm'); } function inView() { var r = el.getBoundingClientRect(); var h = window.innerHeight || document.documentElement.clientHeight; return r.top < h * 0.85 && r.bottom > h * 0.15; } function check() { var v = inView(); if (v && !shown) { play(); } else if (!v && shown) { reset(); } } el.classList.add('arm'); if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting && !shown) { play(); } else if (!en.isIntersecting && shown) { reset(); } }); }, { threshold: 0.35 }).observe(el); } window.addEventListener('scroll', check, { passive: true }); setTimeout(check, 300); setTimeout(function () { if (!shown) { play(); } }, 2500); el.addEventListener('mouseenter', play); } setTimeout(run, 0); })(); }
+(function(){ if (window.__tiltHover) { return; } window.__tiltHover = 1; document.addEventListener('mouseenter', function (e) { var el = e.target && e.target.closest && e.target.closest('#teach .tilt'); if (!el || !el.classList.contains('in')) { return; } el.classList.remove('in'); void el.offsetWidth; setTimeout(function () { el.classList.add('in'); }, 60); }, true); })();
+var self = this;
+var st = this.state || {};
+var oSel = st.offer || 1;
+var self2 = this;
+var oOn = 'background:rgba(84,153,227,0.14);';
+var oOff = 'background:transparent;';
+
+var f = st.filter || 'english';
+var all = [{"name": "Samantha", "expertise": "VCE Math Methods · VCE General Maths · Year 1-10 Maths", "bio": "Hi, I'm Sam, a qualified Software Engineer with a strong passion for education and mentoring. Outside of my engineering work, I dedicate my time to private tutoring, where I support students not only in improving their academic performance, but also in building confidence and motivation. I take a holistic approach to tutoring: for me, it's not just about solving problems on a page. It's about helping students understand why things work, develop a genuine interest in the subject, and feel capable in their abilities.\n\nI create engaging lessons filled with analogies and real-world examples, making concepts easier to understand and apply. Each lesson is tailored to the student's individual needs, and I strongly believe in fostering a growth mindset, letting go of the idea of being 'bad at math' and instead focusing on small wins that build confidence over time.", "atar": "ATAR 99.05 · DUX of the year level", "atarShort": "99.05", "scores": "General Maths: 46 · Methods: 44 · Specialist Maths: 49", "img": "/_blob/d20fdd42de9be693e5ecd50d134e55ae", "cat": "math", "book": "Book a free lesson with Samantha"}, {"name": "Georgia", "expertise": "VCE Math Methods · Year 1-10 Maths", "bio": "Hi, I'm Georgia. I have over two years of tutoring experience in all of the below listed subjects. I am currently studying a Bachelor of Commerce at Melbourne University, followed by a Masters of Engineering.\n\nMy strong interpersonal skills allow me to best meet an individual student's needs by tailoring explanations to suit their natural way of thinking. In doing this, I am able to break down complex concepts in a way that makes sense to the individual. I believe everyone responds best to different teaching styles and I aim to cater for this in tutoring sessions.", "atar": "ATAR 99.25", "atarShort": "99.25", "scores": "Methods: 40", "img": "/_blob/57f1e52e31708b2f189938f49c95177d", "cat": "math", "book": "Book a free lesson with Georgia"}, {"name": "Sophie", "expertise": "VCE Math Methods · Year 1-10 Maths", "bio": "Hi, I'm Sophie! I'm a medical student with a strong passion for tutoring and mentoring students. I tutor Maths for Years 7 to 12, including all three senior subjects (General, Methods, and Specialist Maths). I hold a First Class Honours degree in Science, with a major in Biomedical Science and a minor in Mathematics.\n\nI like to understand each student's current learning strategies so I can build on their strengths and effectively address any weaknesses. My goal is not only to help students build confidence and achieve academic success, but also to be a supportive role model along the way.", "atar": "ATAR 98.35", "atarShort": "98.35", "scores": "Specialist Maths: 46 · Methods: 47", "img": "/_blob/c35303c3925ccaeb17cb63cdc4a52dc1", "cat": "math", "book": "Book a free lesson with Sophie"}, {"name": "Stephanie", "expertise": "VCE English · VCE English Literature · VCE Biology · Year 7-10 English", "bio": "Hi, I'm Stephanie, a passionate and experienced tutor specialising in English, English Literature, and Biology. I now help students build the skills and confidence they need to succeed, particularly in written expression.\n\nMy tutoring style is positive, flexible, and tailored to each student. In English, I focus on breaking down complex texts, strengthening sentence structure, and helping students write clear, compelling essays. I work closely with students to develop their own voice, sharpen their arguments, and understand how to meet assessment criteria without losing creativity.", "atar": "ATAR 98.05", "atarShort": "98.05", "scores": "English: 48 · English Literature: 46 · Biology: 43", "img": "/_blob/60db1e439f403e89c9a3b125303140aa", "cat": "english", "book": "Book a free lesson with Stephanie"}, {"name": "Alyssa", "expertise": "VCE Math Methods · Year 1-10 Maths", "bio": "Hi, I'm Alyssa, a passionate tutor with a genuine love for helping students grow in confidence and ability. I believe that with the right explanation and a supportive environment, every student can develop a strong grasp of the subject.\n\nI tailor each session to the individual, focusing on the areas where they need the most support while building on their existing strengths. My aim is always for students to leave each lesson feeling more capable and prepared than when they arrived.", "atar": "ATAR 99.6", "atarShort": "99.6", "scores": "Specialist Maths: 51 · Methods: 44", "img": "/_blob/7df93230245823894186ba1fa84aa565", "cat": "math", "book": "Book a free lesson with Alyssa"}, {"name": "Alex", "expertise": "VCE Math Methods · VCE Specialist Maths · Year 1-10 Maths", "bio": "Hi there, I'm Alex, a third-year student at Monash University studying a Bachelor of Mechatronics Engineering and a Bachelor of Commerce. I have been a tutor for 3 years since graduating back in 2022, teaching a wide variety of students, including some with learning difficulties.\n\nAs a tutor, I seek to not only improve my students' academic performance, but also their engagement with the content they learn. Learning is an active process, and that concept shapes the way I tutor. With enough support, I believe that any student can thrive beyond expectations, gaining confidence not only in math, but across school and life in general.", "atar": "ATAR 96.8", "atarShort": "96.8", "scores": "Methods: 47.5 · Specialist: 46.4", "img": "/_blob/e0ecd1d44dec721e78639bfe9c889f51", "cat": "math", "book": "Book a free lesson with Alex"}, {"name": "Michaela", "expertise": "VCE English · VCE English Literature · Year 7-10 English", "bio": "Hi, I'm Michaela, a passionate English tutor who loves helping students find their voice on the page. Whether it's unpacking a complex text, crafting a persuasive argument, or polishing an essay, I tailor every session to what each student actually needs.\n\nI believe strong writing starts with strong thinking. My focus is on helping students understand how language works and why it matters, so they can approach any task with confidence, not just follow a formula.", "atar": "ATAR to be confirmed", "atarShort": "TBC", "scores": "English: TBC · English Literature: TBC", "img": "/_blob/976774475c7240886bd2b6d0f49ecf66", "cat": "english", "book": "Book a free lesson with Michaela"}, {"name": "Zara", "expertise": "VCE General Maths · Year 1-10 Maths", "bio": "Hi, I'm Zara. I'm studying a Bachelor of Commerce at Monash University, and graduated with an ATAR of 94.50 and achieved a 49 study score in General Maths. I find it incredibly rewarding to help others understand maths, whether that's classmates at university or students I tutor.\n\nMy tutoring style is flexible and tailored to each student's needs. I meet students at whatever level they are at when they start with me. That might mean covering content from the very beginning, addressing specific gaps, working through exercise questions and practice tests, or reviewing past assessments.", "atar": "ATAR 94.50", "atarShort": "94.50", "scores": "General Maths: 49", "img": "/_blob/9db7b5676c87ca02ee6134ccce131ccd", "cat": "math", "book": "Book a free lesson with Zara"}];
+var ON = 'background:rgba(255,255,255,0.72);color:#111111';
+var OFF = 'background:transparent;color:#111111';
+var shown = all.filter(function (t) { return f === 'all' || t.cat === f; }).map(function (t) {
+var c = Object.assign({}, t);
+c.showAtar = !(t.name === 'Michaela' || t.name === 'Zara');
+var CARD = {Samantha: "Tutors VCE Math Methods, VCE General Maths and Year 1-10 Maths", Georgia: "Tutors VCE Math Methods and Year 1-10 Maths", Sophie: "Tutors VCE Math Methods and Year 1-10 Maths", Stephanie: "Tutors VCE English/English Literature, VCE Biology, Year 7-10 English"};
+c.cardLine = CARD[t.name] || ("Tutors " + String(t.expertise).split(" \u00b7 ").join(", "));
+c.isOpen = st.open === t.name; c.notOpen = !c.isOpen; c.scoresOk = !/TBC/.test(String(t.scores || "")); c.viewLabel = c.isOpen ? "Hide profile" : "View profile"; c.open = function () { var mob = window.innerWidth <= 820; if (mob && st.open === t.name) { self.setState({ open: null }); return; } self.setState({ open: t.name }); if (mob) { return; } setTimeout(function () { var p = document.getElementById("tprofile"); if (p && p.scrollIntoView) { p.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, 80); };
+return c;
+});
+var sel = null;
+all.forEach(function (t) { if (t.name === st.open) { sel = Object.assign({}, t, { showAtar: !(t.name === 'Michaela' || t.name === 'Zara') }); } });
+return {
+philMath: st.phil !== 'eng', philEng: st.phil === 'eng', mathGrid: st.phil === 'eng' ? 'none' : 'grid', setPhilMath: function () { self.setState({ phil: 'math' }); }, setPhilEng: function () { self.setState({ phil: 'eng' }); }, philMathStyle: st.phil === 'eng' ? 'background:transparent;color:#3B4660' : 'background:#FFFFFF;color:#111111', philEngStyle: st.phil === 'eng' ? 'background:#FFFFFF;color:#111111' : 'background:transparent;color:#3B4660', offerIs1: oSel === 1, offerIs2: oSel === 2, offerIs3: oSel === 3, offerIs4: oSel === 4,
+offer1: function () { self2.setState({ offer: 1 }); }, offer2: function () { self2.setState({ offer: 2 }); }, offer3: function () { self2.setState({ offer: 3 }); }, offer4: function () { self2.setState({ offer: 4 }); },
+offer1Bg: oSel === 1 ? oOn : oOff, offer2Bg: oSel === 2 ? oOn : oOff, offer3Bg: oSel === 3 ? oOn : oOff, offer4Bg: oSel === 4 ? oOn : oOff,
+offer1Size: oSel === 1 ? '32px' : '26px', offer2Size: oSel === 2 ? '32px' : '26px', offer3Size: oSel === 3 ? '32px' : '26px', offer4Size: oSel === 4 ? '32px' : '26px',
+tutors: shown,
+hasOpen: !!sel,
+sel: sel || Object.assign({}, all[0], { showAtar: true }),
+close: function () { self.setState({ open: null }); },
+prev: function (e) { var b = e && e.currentTarget; var s = b && b.closest && b.closest('#tutors'); var tr = s && s.querySelector('.tutor-track'); if (tr) { var c0 = tr.querySelector('.tutor-card'); var stp = c0 ? c0.offsetWidth + 12 : tr.clientWidth; if (window.innerWidth > 820) { stp = tr.clientWidth; } tr.scrollBy({ left: -stp, behavior: 'smooth' }); } },
+next: function (e) { var b = e && e.currentTarget; var s = b && b.closest && b.closest('#tutors'); var tr = s && s.querySelector('.tutor-track'); if (tr) { var c0 = tr.querySelector('.tutor-card'); var stp = c0 ? c0.offsetWidth + 12 : tr.clientWidth; if (window.innerWidth > 820) { stp = tr.clientWidth; } tr.scrollBy({ left: stp, behavior: 'smooth' }); } },
+revPrev: function (e) { var b = e && e.currentTarget; var s = b && b.closest && b.closest('#reviews'); var tr = s && s.querySelector('.fade'); if (tr) { tr.scrollBy({ left: -Math.max(240, tr.clientWidth - 64), behavior: 'smooth' }); } },
+revNext: function (e) { var b = e && e.currentTarget; var s = b && b.closest && b.closest('#reviews'); var tr = s && s.querySelector('.fade'); if (tr) { tr.scrollBy({ left: Math.max(240, tr.clientWidth - 64), behavior: 'smooth' }); } },
+setAll: function () { self.setState({ filter: 'all', open: null }); },
+setMath: function () { self.setState({ filter: 'math', open: null }); },
+setEng: function () { self.setState({ filter: 'english', open: null }); },
+allStyle: f === 'all' ? ON : OFF,
+mathStyle: f === 'math' ? ON : OFF,
+engStyle: f === 'english' ? ON : OFF
+};
+}
+}
+</script>
+</body>
+</html>

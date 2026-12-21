@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@5/schema.json",
+  "entry": [
+    "src/pages/**/*.astro",
+    "api/enquiry.ts",
+    "scripts/*.py"
+  ],
+  "project": [
+    "src/**/*.{ts,tsx,astro,js}",
+    "api/**/*.ts"
+  ]
+}

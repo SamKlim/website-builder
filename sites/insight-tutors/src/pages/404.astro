@@ -1,44 +1,32 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import Nav from '../components/Nav';
-import Footer from '../components/Footer.astro';
+import V3Layout from '../layouts/V3Layout.astro';
+import V3Header from '../components/v3/V3Header.astro';
+import V3Book from '../components/v3/V3Book.astro';
+import '../styles/v3/sub.css';
 
 const SITE_URL = 'https://insighttutors.com.au';
 ---
 
-<BaseLayout
+<V3Layout
   title="Page Not Found | Insight Tutors"
   description="This page could not be found. Explore VCE Maths and English tutoring in Melbourne with Insight Tutors."
   canonicalUrl={SITE_URL}
 >
   <meta name="robots" content="noindex" slot="head" />
-
-  <Nav client:load />
-
-  <main class="pt-[87px]">
-    <section class="relative mx-auto flex min-h-[calc(100vh-87px)] w-full max-w-4xl flex-col items-center justify-center px-5 py-20 text-center">
-      <div
-        class="pointer-events-none absolute inset-0 -z-10 overflow-hidden rounded-3xl"
-        aria-hidden="true"
-      >
-        <div
-          class="absolute left-1/2 top-1/2 h-[480px] w-[480px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-70 blur-3xl"
-          style="background: radial-gradient(ellipse at 35% 45%, rgba(240,116,74,0.35) 0%, transparent 55%), radial-gradient(ellipse at 65% 55%, rgba(142,175,138,0.40) 0%, transparent 55%), radial-gradient(ellipse at 50% 20%, rgba(238,188,148,0.25) 0%, transparent 50%);"
-        />
+  <div style="overflow-x:hidden;max-width:100%;font-family:'Plus Jakarta Sans',sans-serif;color:#1C1D21;font-size:17px;line-height:1.6;background:linear-gradient(180deg,#3A8ADB 0px,#4D95DE 200px,#7AAEE6 320px,#A6CAEF 420px,#CFE1F5 500px,#E9EFF8 580px,#F4F5F4 660px) #F4F5F4 no-repeat">
+    <section id="top" style="position:relative;overflow:hidden;background:transparent;padding:64px 0 0">
+      <img class="drift" src="/v3/cloud-1.png" alt="" aria-hidden="true" style="position:absolute;right:-250px;top:120px;width:560px;pointer-events:none;opacity:0.9">
+      <img class="drift" src="/v3/cloud-2.png" alt="" aria-hidden="true" style="position:absolute;left:-60px;top:260px;width:300px;opacity:0.85;pointer-events:none;transform:scaleX(-1)">
+      <V3Header />
+      <div style="position:relative;max-width:860px;margin:0 auto;padding:150px 0 110px;text-align:center">
+        <div style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.18);color:#FFFFFF;border-radius:100px;padding:8px 16px;font-size:14px"><span>404</span></div>
+        <h1 style="color:#FFFFFF;margin:12px auto 0;max-width:760px;font-family:'Inter',sans-serif;font-weight:500;font-size:76px;line-height:1.02;letter-spacing:-3px">We couldn't find that page</h1>
+        <p style="margin:22px auto 0;max-width:620px;font-size:17px;line-height:1.55;color:rgba(255,255,255,0.92)">The link may be old or mistyped. Head back home, or book a free lesson below.</p>
+        <div class="wbf" style="margin-top:28px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap">
+          <a href="/" style="background:#FFFFFF;color:#1C1D21;text-decoration:none;font-weight:500;font-size:16px;padding:12px 24px;border-radius:100px;min-height:52px;box-sizing:border-box;display:inline-flex;align-items:center">Back to home</a>
+        </div>
       </div>
-
-      <p class="insight-heading text-[7rem] font-medium leading-none tracking-tight text-[#1A1615] md:text-[9rem] lg:text-[11rem]">
-        404
-      </p>
-      <h1 class="insight-heading mt-6 text-3xl font-medium leading-[1.05] tracking-tight md:text-4xl lg:text-5xl">
-        This page doesn't exist
-      </h1>
-      <div class="mt-6 h-px w-8 bg-[#8EAF8A]" aria-hidden="true" />
-      <p class="mt-6 max-w-md text-xl leading-relaxed text-[#6B6867]">
-        The link might be broken, or the page may have moved.
-      </p>
     </section>
-  </main>
-
-  <Footer />
-</BaseLayout>
+    <V3Book variant="sub" />
+  </div>
+</V3Layout>
