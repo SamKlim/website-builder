@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 28 28" fill="none">
-  <path d="M14 23 L4 17 L4 5 L14 11 Z" fill="#F0744A"/>
-  <path d="M14 23 L24 17 L24 5 L14 11 Z" fill="#F0744A" fill-opacity="0.55"/>
-  <line x1="14" y1="23" x2="14" y2="11" stroke="white" stroke-opacity="0.5" stroke-width="1.4"/>
-  <circle cx="14" cy="11" r="1.2" fill="white" fill-opacity="0.4"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5B9BF3"/><stop offset="1" stop-color="#A3C8FB"/></linearGradient></defs><rect width="32" height="32" rx="5" fill="url(#sky)"/><path d="M15.99 25.88 L5.01 19.29 L5.01 6.12 L15.99 12.71 Z" fill="#FFFFFF"/><g opacity="0.55"><path d="M16.01 25.88 L26.99 19.29 L26.99 6.12 L16.01 12.71 Z" fill="#FFFFFF"/></g></svg>
