@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@astrojs/react": "^3.6.0",
+    "@astrojs/sitemap": "~3.2.1",
     "@vercel/analytics": "^2.0.1",
     "astro": "^4.16.0",
     "react": "^18.3.1",

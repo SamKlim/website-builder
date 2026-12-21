@@ -3,15 +3,18 @@
 // island (V3BookForm) so the existing two-step /api/enquiry flow keeps working.
 import V3Footer from './V3Footer.astro';
 import V3BookForm from './V3BookForm';
+import Guarantee from './Guarantee.astro';
 interface Props { variant?: 'home' | 'sub' }
 const { variant = 'home' } = Astro.props;
+// Home follows the reviews section, so it starts on the blue that section ends on (no seam).
 const gradient = variant === 'home'
-  ? 'linear-gradient(180deg,#F4F5F4 0%,#DCE8F6 18%,#C4DAF1 36%,#9CC1E7 58%,#74ACE5 80%,#5499E3 100%)'
+  ? 'linear-gradient(180deg,#C4DAF1 0%,#9CC1E7 45%,#74ACE5 75%,#5499E3 100%)'
   : 'linear-gradient(180deg,#F4F5F4 0%,#E4EEF9 20%,#C4DAF1 40%,#9CC1E7 60%,#74ACE5 80%,#5499E3 100%)';
 ---
 <section id="book" style={`position:relative;overflow:hidden;background:${gradient};padding:80px 80px 110px`}>
 <img class="drift" src="/v3/cloud-3.png" alt="" aria-hidden="true" style="position: absolute; left: -206px; bottom: 277px; width: 620px; pointer-events: none; object-fit: cover; object-position: 50% 100%">
 <img class="drift" src="/v3/cloud-1.png" alt="" aria-hidden="true" style="position:absolute;right:-240px;top:60px;width:600px;pointer-events:none;animation-delay:-10s">
+{variant === 'home' && <Guarantee variant="banner" />}
 <div style="position: relative; max-width: 560px; margin: 0 auto; border-radius: 32px; padding: 40px; background-color: #FFFFFF3D">
 <h2 style="margin:0;text-align:center;font-size:44px;letter-spacing:-0.045em;font-weight:500;line-height:1.05">Book a free lesson</h2>
 <V3BookForm client:visible />

@@ -1,5 +1,6 @@
 ---
 import V3Layout from '../../layouts/V3Layout.astro';
+import { SITE_URL } from '../../data/site';
 import SubjectMathsBody from '../../components/v3/generated/SubjectMathsBody.astro';
 import SubjectEnglishBody from '../../components/v3/generated/SubjectEnglishBody.astro';
 import { SUBJECT_PAGES } from '../../data/subjects';
@@ -15,7 +16,6 @@ export const getStaticPaths = (() => {
 }) satisfies GetStaticPaths;
 
 const { subject } = Astro.props;
-const SITE_URL = 'https://insighttutors.com.au';
 const pageUrl = `${SITE_URL}/subjects/${subject.slug}`;
 const tutorLabel = subject.slug === "maths" ? "maths tutor" : "english tutor";
 const localBusinessSchema = buildLocalBusinessSchema(SITE_URL, pageUrl, tutorLabel);

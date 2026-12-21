@@ -1,0 +1,13 @@
+---
+// First month money-back guarantee. "card" sits under the prices on /pricing,
+// "banner" sits above the booking form on the home page.
+interface Props { variant: 'card' | 'banner' }
+const { variant } = Astro.props;
+const CONTINUE_RATE = '95%';
+const HEADLINE = 'Love your first month, or your money back';
+---
+{variant === 'card' ? (
+<div class="guarantee"><div class="guarantee-stat"><span class="guarantee-rate">{CONTINUE_RATE}</span><span>of our students continue after their free trial</span></div><div><h3>{HEADLINE}</h3><p>Still not sure after your free lesson? Do a month of tutoring with us, and if you're not happy with the service, we'll refund all of your money.</p></div></div>
+) : (
+<div class="guarantee-banner"><h3>{HEADLINE}</h3><p>{CONTINUE_RATE} of our students continue after their free trial.</p></div>
+)}

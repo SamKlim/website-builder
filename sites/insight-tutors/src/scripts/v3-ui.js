@@ -1,6 +1,7 @@
 // v3 interactivity, ported from the design boards' state logic (renderVals in design/v3/*.dc.html).
 // Handles: tutor filter, open/close profile (panel on desktop, inline bio on mobile),
-// tutor carousel prev/next, philosophy Maths/English toggle, reviews prev/next.
+// tutor carousel prev/next, philosophy Maths/English toggle, reviews prev/next,
+// closing the mobile menu on link tap, and landing on /#section links reliably.
 
 const ON = "background:rgba(255,255,255,0.72);color:#111111";
 const OFF = "background:transparent;color:#111111";
@@ -81,8 +82,38 @@ function setPhil(root, which) {
   });
 }
 
+// The mobile menu is a CSS-only checkbox (#mnav). Untick it when a menu link is tapped, so a
+// jump within the same page (e.g. /#problem while on home) doesn't leave the menu open over it.
+function closeMobileMenu() {
+  const toggle = document.getElementById("mnav");
+  if (toggle instanceof HTMLInputElement) toggle.checked = false;
+}
+
+// Arriving at /#section from another page can land at the top on mobile: the page is still
+// settling (fonts, images, the booking form island) when the browser does its jump. Jump again
+// once everything has loaded, unless the visitor has already started scrolling themselves.
+const HASH_SETTLE_MS = 300;
+const USER_SCROLL_EVENTS = ["wheel", "touchstart", "keydown"];
+
+function settleHashScroll() {
+  const id = decodeURIComponent(window.location.hash.slice(1));
+  if (!id) return;
+  let userMoved = false;
+  const markMoved = () => { userMoved = true; };
+  USER_SCROLL_EVENTS.forEach((type) => window.addEventListener(type, markMoved, { once: true, passive: true }));
+  const jump = () => {
+    const target = document.getElementById(id);
+    if (!userMoved && target) target.scrollIntoView({ block: "start" });
+  };
+  const afterLoad = () => setTimeout(jump, HASH_SETTLE_MS);
+  if (document.readyState === "complete") { afterLoad(); return; }
+  window.addEventListener("load", afterLoad, { once: true });
+}
+
 export function initV3Ui() {
+  settleHashScroll();
   document.addEventListener("click", (e) => {
+    if (e.target instanceof Element && e.target.closest(".mmenu a")) closeMobileMenu();
     const el = e.target instanceof Element ? e.target.closest("[data-act]") : null;
     if (!el) return;
     const act = el.getAttribute("data-act");

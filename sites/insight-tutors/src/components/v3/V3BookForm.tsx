@@ -88,7 +88,7 @@ const S = {
   form: { marginTop: 26, display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(200px,1fr))", gap: 14 } as const,
   label: { display: "flex", flexDirection: "column", gap: 6, fontSize: 14, fontWeight: 500 } as const,
   input: { padding: "13px 14px", border: "1px solid #DCDCE0", borderRadius: 14, background: "#FFFFFF", font: "inherit", fontSize: 15 } as const,
-  button: { gridColumn: "1/-1", font: "inherit", fontWeight: 500, border: "none", background: "#111111", color: "#FFFFFF", borderRadius: 999, padding: 15, minHeight: 50, cursor: "pointer" } as const,
+  button: { gridColumn: "1/-1", font: "inherit", fontWeight: 400, border: "none", background: "#111111", color: "#FFFFFF", borderRadius: 999, padding: 15, minHeight: 50, cursor: "pointer" } as const,
   error: { gridColumn: "1/-1", margin: 0, fontSize: 14, color: "#B3261E" } as const,
   full: { gridColumn: "1/-1" } as const,
   chip: (on: boolean) => ({
@@ -283,7 +283,7 @@ export default function V3BookForm() {
         </label>
         {submitError && <p style={S.error}>{submitError}</p>}
         <button type="submit" disabled={isSubmitting || (referralSource === "Other" && referralOther.trim() === "")} style={{ ...S.button, opacity: isSubmitting ? 0.6 : 1 }}>
-          {isSubmitting ? "Sending…" : "Request my free lesson"}
+          {isSubmitting ? "Sending…" : "Request a free lesson"}
         </button>
       </form>
     );
@@ -298,7 +298,7 @@ export default function V3BookForm() {
       {step1Error && <p style={S.error}>{step1Error}</p>}
       {submitError && <p style={S.error}>{submitError}</p>}
       <button type="submit" disabled={isSubmitting} style={{ ...S.button, opacity: isSubmitting ? 0.6 : 1 }}>
-        {isSubmitting ? "Sending…" : "Request my free lesson"}
+        {isSubmitting ? "Sending…" : "Request a free lesson"}
       </button>
     </form>
   );

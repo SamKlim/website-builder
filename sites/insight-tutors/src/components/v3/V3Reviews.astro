@@ -4,7 +4,7 @@ import { REVIEWS } from '../../data/reviews';
 interface Props { variant?: 'home' | 'sub' }
 const { variant = 'home' } = Astro.props;
 const sectionStyle = variant === 'home'
-  ? "background:linear-gradient(180deg,#EBF1F9 0%,#F4F2EF 5.6%,#F4F7FB 24.6%,#E1EBF6 36%,#D8E5F4 61.7%,#CFE0F3 68%,#C8DCF2 71.5%,#C4DAF1 100%);padding:128px 0 128px"
+  ? "background:linear-gradient(180deg,#F4F5F4 0%,#F4F5F4 16%,#E1EBF6 45%,#C4DAF1 100%);padding:128px 0 128px"
   : "background:transparent;padding:128px 0 128px";
 const cards = REVIEWS.map((r) => {
   const parent = /\(parent\)/i.test(r.author);
@@ -14,9 +14,9 @@ const cards = REVIEWS.map((r) => {
 <section id="reviews" style={sectionStyle}>
 <div style="max-width:940px;margin:0 auto;padding:0 24px;text-align:center">
 {variant === 'home' ? (
-<p style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-0.045em;font-weight:500"><span class="word" style="animation-delay:0s">What</span> <span class="word" style="animation-delay:.12s">are</span> <span class="word" style="animation-delay:.24s">students</span> <span class="word" style="animation-delay:.36s">and</span> <span class="word" style="animation-delay:.48s">parents</span> <span class="word" style="animation-delay:.6s">saying</span></p>
+<h2 style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-0.045em;font-weight:500"><span class="word" style="animation-delay:0s">What</span> <span class="word" style="animation-delay:.12s">are</span> <span class="word" style="animation-delay:.24s">students</span> <span class="word" style="animation-delay:.36s">and</span> <span class="word" style="animation-delay:.48s">parents</span> <span class="word" style="animation-delay:.6s">saying</span></h2>
 ) : (
-<p style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-0.045em;font-weight:500"><span class="word" style="animation-delay:0s">What</span>&nbsp;<span class="word" style="animation-delay:.24s">students</span> <span class="word" style="animation-delay:.36s">and</span> <span class="word" style="animation-delay:.48s">parents</span>&nbsp;are&nbsp;<span class="word" style="animation-delay:.6s">saying</span></p>
+<h2 style="margin:0;font-size:clamp(32px,4vw,52px);line-height:1.08;letter-spacing:-0.045em;font-weight:500"><span class="word" style="animation-delay:0s">What</span>&nbsp;<span class="word" style="animation-delay:.24s">students</span> <span class="word" style="animation-delay:.36s">and</span> <span class="word" style="animation-delay:.48s">parents</span>&nbsp;are&nbsp;<span class="word" style="animation-delay:.6s">saying</span></h2>
 )}
 </div>
 <div style="display:flex;justify-content:center;margin-top:28px"><a href="https://share.google/WeUcECD9rL8Xx8sJW" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,0.7);color:#111111;text-decoration:none;border-radius:100px;padding:10px 20px;font-size:15px;font-weight:500;white-space:nowrap"><span style="color:#FBBC04;letter-spacing:2px;font-size:17px">★★★★★</span><span>5.0 Google reviews</span><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#111111" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9L9 3M4 3h5v5"></path></svg></a></div>

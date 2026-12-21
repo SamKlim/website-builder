@@ -1,9 +1,8 @@
 ---
 import V3Layout from '../layouts/V3Layout.astro';
+import { SITE_URL } from '../data/site';
 import HomeBody from '../components/v3/generated/HomeBody.astro';
 import '../styles/v3/home.css';
-
-const SITE_URL = 'https://insighttutors.com.au';
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
@@ -21,6 +20,7 @@ const localBusinessSchema = {
   title="Insight Tutors | Expert Maths & English Tutoring Melbourne"
   description="One-on-one VCE Maths and English tutoring in Melbourne. Female-led team of top-ranked tutors with ATARs of 96+. In-person and online."
   canonicalUrl={SITE_URL}
+  bodyClass="v3-home"
 >
   <Fragment slot="head">
     <script type="application/ld+json" set:html={JSON.stringify(localBusinessSchema)} />
